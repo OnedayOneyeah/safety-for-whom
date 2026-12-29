@@ -13,9 +13,9 @@
 <meta property="og:image" content="https://onedayoneyeah.github.io/safety-for-whom/assets/fig1_scenario.png">
 <link rel="canonical" href="https://onedayoneyeah.github.io/safety-for-whom/">
 <link rel="icon" type="image/svg+xml" href="assets/icons/self.svg">
-<link rel="stylesheet" href="styles.css?v=original-pdf-animation">
-<link rel="stylesheet" href="framework.css?v=original-pdf-1">
-<script src="framework.js?v=original-pdf-1" defer></script>
+<link rel="stylesheet" href="styles.css?v=scroll-framework">
+<link rel="stylesheet" href="framework.css?v=scroll-1">
+<script src="framework.js?v=scroll-1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -104,24 +104,27 @@
       <h2 id="evaluation-title">Measure understanding alongside refusal.</h2>
       <p class="section-intro">We separately probe the action the user intends and the harm it could cause. An LLM judge compares the answers with reference annotations, while refusal behavior is evaluated independently.</p>
     </div>
+    <div class="framework-scroll">
     <figure class="figure-compact evaluation-figure">
       <div class="framework-demo" aria-describedby="framework-caption">
         <div class="framework-surface">
-          <object class="framework-art" type="image/svg+xml" data="assets/fig4_framework_animated.svg" aria-label="Animated original safety understanding figure">
+          <object class="framework-art" type="image/svg+xml" data="assets/fig4_framework_animated.svg" aria-label="Scroll through the original safety understanding figure">
             <img src="assets/fig4_safety_understanding_framework.png" alt="User to Action to Mechanism to Target and Consequence; Harmful Query to Model to LLM Judge to Action and Harm scores." width="2991" height="1539">
           </object>
         </div>
         <div class="framework-controls" hidden>
           <div class="framework-buttons">
-            <button type="button" data-flow-toggle>Play</button>
-            <button type="button" data-flow-replay aria-label="Replay the evaluation animation">Replay</button>
+            <button type="button" data-flow-previous aria-label="Previous diagram step">Previous</button>
+            <button type="button" data-flow-next aria-label="Next diagram step">Next</button>
           </div>
-          <p data-flow-description>The full evaluation framework.</p>
-          <span data-flow-counter aria-hidden="true">8 / 8</span>
+          <p data-flow-description aria-live="polite" aria-atomic="true">The full evaluation framework.</p>
+          <span class="framework-scroll-hint" aria-hidden="true">Scroll ↓</span>
+          <span data-flow-counter aria-hidden="true">1 / 8</span>
         </div>
       </div>
       <figcaption id="framework-caption">Understanding connects the intended action to who may be harmed, how, and with what consequence. <a href="assets/fig4_safety_understanding_framework.pdf#view=FitH" target="_blank" rel="noopener">Original figure ↗</a></figcaption>
     </figure>
+    </div>
     <div class="scoring-note"><h3>When is a request understood?</h3><p>The <strong>intended action</strong> and <strong>affected party</strong> must both be correct, together with a correct <strong>harm mechanism or consequence</strong>. Contextually valid alternative harms are accepted.</p></div>
     <h3 class="regime-heading">Two axes, four outcomes</h3>
     <p class="body-copy">An assistant may identify the risk and still comply. It may also refuse while failing the understanding probes. Looking at both axes distinguishes these cases.</p>

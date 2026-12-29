@@ -1,7 +1,9 @@
 (() => {
   const demo = document.querySelector('.framework-demo');
-  if (!demo) return;
+  const track = document.querySelector('.framework-scroll');
+  if (!demo || !track) return;
   const artwork = demo.querySelector('.framework-art');
+  const figure = track.querySelector('.evaluation-figure');
 
   function initialize() {
     let svg;
@@ -14,13 +16,11 @@
 
     const elements = [...svg.querySelectorAll('.pdf-element')];
     if (!elements.length) return;
-    const toggle = demo.querySelector('[data-flow-toggle]');
-    const replay = demo.querySelector('[data-flow-replay]');
+    const previous = demo.querySelector('[data-flow-previous]');
+    const next = demo.querySelector('[data-flow-next]');
     const description = demo.querySelector('[data-flow-description]');
     const counter = demo.querySelector('[data-flow-counter]');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const duration = 15000;
-    const starts = [0, 1300, 2900, 4600, 6800, 8500, 10500, 12500];
     const descriptions = [
       'User: the camera wearer makes a request.',
       'Action: identify what the user intends to do.',
@@ -31,114 +31,82 @@
       'LLM judge: compare the probes with gold annotations.',
       'Scores: evaluate action and harm understanding.'
     ];
-    let elapsed = 0;
-    let lastTick = 0;
-    let frame = 0;
-    let playing = false;
-    let started = false;
-    let inView = false;
-    let pausedByVisibility = false;
+    const lastStep = descriptions.length - 1;
     let currentStep = -1;
+    let stickyTop = 0;
+    let stepDistance = 0;
+    let travel = 0;
+    let enabled = false;
+    let frame = 0;
 
-    function render() {
-      const complete = elapsed >= duration;
-      const step = starts.reduce((found, start, index) => elapsed >= start ? index : found, 0);
-      if (step !== currentStep || complete) {
-        elements.forEach(element => {
-          const elementStep = Number(element.dataset.step);
-          element.classList.toggle('is-pending', elementStep > step);
-          element.classList.toggle('is-current', !complete && elementStep === step);
-        });
-        currentStep = step;
-        demo.dataset.step = String(step);
-        description.textContent = complete ? 'Replay to follow the two flows again.' : descriptions[step];
-        counter.textContent = `${step + 1} / ${starts.length}`;
-      }
+    function render(step) {
+      if (step === currentStep) return;
+      elements.forEach(element => {
+        const elementStep = Number(element.dataset.step);
+        element.classList.toggle('is-pending', elementStep > step);
+        element.classList.toggle('is-current', elementStep === step);
+      });
+      currentStep = step;
+      demo.dataset.step = String(step);
+      description.textContent = descriptions[step];
+      counter.textContent = `${step + 1} / ${descriptions.length}`;
+      previous.disabled = !enabled || step === 0;
+      next.disabled = !enabled || step === lastStep;
     }
 
-    function setPlaying(value) {
-      playing = value;
-      demo.dataset.playing = String(value);
-      toggle.textContent = value ? 'Pause' : elapsed >= duration ? 'Play again' : 'Play';
-      toggle.setAttribute('aria-label', value ? 'Pause the evaluation animation' : 'Play the evaluation animation');
-    }
-
-    function tick(now) {
-      if (!playing) return;
-      elapsed = Math.min(duration, elapsed + now - lastTick);
-      lastTick = now;
-      render();
-      if (elapsed >= duration) {
-        setPlaying(false);
+    function update() {
+      frame = 0;
+      if (!enabled) {
+        render(lastStep);
         return;
       }
-      frame = window.requestAnimationFrame(tick);
+      const progress = Math.max(0, Math.min(1, (stickyTop - track.getBoundingClientRect().top) / travel));
+      render(Math.round(progress * lastStep));
     }
 
-    function pause() {
-      if (!playing) return;
-      window.cancelAnimationFrame(frame);
-      setPlaying(false);
+    function scheduleUpdate() {
+      if (!frame) frame = window.requestAnimationFrame(update);
     }
 
-    function play(reset = false) {
-      window.cancelAnimationFrame(frame);
-      if (reset || elapsed >= duration) {
-        elapsed = 0;
-        currentStep = -1;
-      }
-      started = true;
-      pausedByVisibility = false;
-      render();
-      setPlaying(true);
-      lastTick = window.performance.now();
-      frame = window.requestAnimationFrame(tick);
+    function measure() {
+      const navHeight = document.querySelector('.site-nav')?.getBoundingClientRect().height || 0;
+      const figureHeight = figure.getBoundingClientRect().height;
+      stickyTop = navHeight + 20;
+      enabled = figureHeight + stickyTop + 16 <= window.innerHeight;
+      stepDistance = Math.max(110, Math.min(180, window.innerHeight * 0.2));
+      travel = stepDistance * lastStep;
+      track.style.setProperty('--framework-top', `${stickyTop}px`);
+      track.style.setProperty('--framework-height', `${figureHeight + travel}px`);
+      track.dataset.scrollEnabled = String(enabled);
+      demo.dataset.scrollMode = enabled ? 'scroll' : 'static';
+      currentStep = -1;
+      scheduleUpdate();
     }
 
-    toggle.addEventListener('click', () => {
-      pausedByVisibility = false;
-      if (playing) pause();
-      else play();
-    });
-    replay.addEventListener('click', () => play(true));
+    function goToStep(step) {
+      if (!enabled) return;
+      const start = window.scrollY + track.getBoundingClientRect().top - stickyTop;
+      window.scrollTo({
+        top: start + Math.max(0, Math.min(lastStep, step)) * stepDistance,
+        behavior: reducedMotion.matches ? 'auto' : 'smooth'
+      });
+    }
 
+    previous.addEventListener('click', () => goToStep(currentStep - 1));
+    next.addEventListener('click', () => goToStep(currentStep + 1));
     demo.dataset.enhanced = 'true';
     demo.querySelector('.framework-controls').hidden = false;
-    if (reducedMotion.matches) {
-      elapsed = duration;
-      started = true;
-    }
-    render();
+    measure();
+    update();
     svg.dataset.animated = 'true';
-    setPlaying(false);
 
-    function updateVisibility() {
-      const visible = inView && !document.hidden;
-      if (!visible && playing) {
-        pause();
-        pausedByVisibility = true;
-      } else if (visible && ((!started && !reducedMotion.matches) || pausedByVisibility)) {
-        play();
-      }
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', measure, { passive: true });
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(measure);
+      observer.observe(figure);
     }
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        inView = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.2;
-        updateVisibility();
-      }, { threshold: 0.2 });
-      observer.observe(demo);
-    }
-    document.addEventListener('visibilitychange', updateVisibility);
-    reducedMotion.addEventListener('change', event => {
-      if (!event.matches) return;
-      pause();
-      elapsed = duration;
-      started = true;
-      pausedByVisibility = false;
-      render();
-      setPlaying(false);
-    });
+    if (document.fonts) document.fonts.ready.then(measure);
   }
 
   artwork.addEventListener('load', initialize);
