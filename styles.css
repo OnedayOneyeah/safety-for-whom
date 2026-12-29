@@ -31,10 +31,17 @@ h3 { font-size: 19px; font-weight: 600; }
 .section-links a:hover, .nav-paper:hover { color: var(--accent); }
 .hero { padding-block: 76px 44px; text-align: center; }
 .hero .eyebrow { margin-bottom: 20px; }
-.brand-lockup { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 24px; }
-.brand-name { font: 700 40px/1 var(--f-display); letter-spacing: -.03em; }
-.brand-icons { display: flex; align-items: center; gap: 4px; }
-.brand-icons img { width: 28px; height: 28px; object-fit: contain; }
+.brand-lockup { display: flex; align-items: center; justify-content: center; gap: 18px; min-height: 48px; margin-bottom: 24px; }
+.brand-pair { display: inline-flex; align-items: center; gap: 5px; font: 700 34px/1 var(--f-display); opacity: .32; transform: scale(.96); filter: blur(.25px); animation: brand-cycle 8s ease-in-out infinite; animation-delay: calc(var(--pair) * 2s); }
+.brand-pair img { width: 28px; height: 28px; object-fit: contain; }
+@keyframes brand-cycle {
+  5%, 25% { opacity: 1; transform: scale(1.12); filter: blur(0); }
+  0%, 30%, 100% { opacity: .32; transform: scale(.96); filter: blur(.25px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-pair { animation: none; opacity: 1; transform: none; filter: none; }
+}
+
 h1 { font: 700 clamp(52px,8vw,78px)/1.05 var(--f-display); letter-spacing: -.04em; }
 .subtitle { margin-top: 20px; color: var(--muted); font: 500 clamp(19px,2.5vw,27px)/1.4 var(--f-display); text-wrap: balance; }
 .authors { margin-top: 26px; color: var(--muted); font-size: 14px; line-height: 1.9; }
@@ -140,10 +147,9 @@ footer > a:last-child { color: var(--muted); }
   .section-links a { font-size: 12px; }
   .hero { padding-block: 44px 30px; }
   .hero .eyebrow { font-size: 10px; letter-spacing: .07em; }
-  .brand-lockup { gap: 10px; margin-bottom: 20px; }
-  .brand-name { font-size: 34px; }
-  .brand-icons { gap: 3px; }
-  .brand-icons img { width: 24px; height: 24px; }
+  .brand-lockup { gap: 14px; min-height: 40px; margin-bottom: 20px; }
+  .brand-pair { font-size: 28px; gap: 4px; }
+  .brand-pair img { width: 24px; height: 24px; }
   .subtitle { font-size: 19px; }
   .authors { font-size: 12px; }
   .hero-summary { font-size: 16px; }
