@@ -4,112 +4,168 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Safety for Whom? Benchmarking Understanding Beyond Refusal in Egocentric Multimodal Assistants</title>
-<meta name="description" content="STOU: Benchmarking Understanding Beyond Refusal in Egocentric Multimodal Assistants.">
+<meta name="description" content="STOU benchmarks safety understanding and refusal in egocentric multimodal assistants. Explore the dataset, evaluation framework, and findings.">
 <meta property="og:title" content="Safety for Whom? Benchmarking Understanding Beyond Refusal in Egocentric Multimodal Assistants">
-<meta property="og:description" content="STOU benchmark project page. Paper and code coming soon.">
+<meta property="og:description" content="Explore STOU: the dataset, safety understanding evaluation, and experimental findings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
-<style>
-:root {
-  --bg: #ffffff;
-  --ink: #16201c;
-  --muted: #5b6862;
-  --line: #dde3df;
-  --accent: #007555;
-  --accent-ink: #ffffff;
-  --chip: #eef2f0;
-  --f-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
-  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1513; --ink: #e4ebe7; --muted: #9aa8a1; --line: #2a3531;
-    --accent: #4cc39a; --accent-ink: #0b1310; --chip: #1b2421;
-  }
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body {
-  background: var(--bg); color: var(--ink);
-  font-family: var(--f-body); font-size: 16px; line-height: 1.6;
-  padding-inline: 16px;
-}
-.wrap { max-width: 920px; margin: 0 auto; padding-block: 72px 64px; }
-header { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; }
-.eyebrow {
-  font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--accent);
-}
-h1 {
-  margin: 0; font-family: var(--f-display); font-weight: 700;
-  font-size: clamp(30px, 5.4vw, 52px); line-height: 1.08; letter-spacing: -0.005em;
-  text-wrap: balance;
-}
-h1 .sub {
-  display: block; margin-top: 12px;
-  font-weight: 600; font-size: clamp(17px, 2.6vw, 25px); line-height: 1.3;
-  letter-spacing: .02em; color: var(--muted);
-}
-.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
-.btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 9px 18px; border-radius: 999px;
-  font-family: var(--f-body); font-weight: 500; font-size: 15px; text-decoration: none;
-  background: var(--ink); color: var(--bg); border: 1px solid var(--ink);
-  transition: transform .12s ease, background .12s ease;
-}
-.btn:hover { transform: translateY(-1px); }
-.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.btn svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
-.btn.soon { background: transparent; color: var(--muted); border-color: var(--line); cursor: default; }
-.btn.soon:hover { transform: none; }
-.btn .tag {
-  font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase;
-  padding: 2px 7px; border-radius: 999px; background: var(--chip); color: var(--muted);
-}
-.contact { font-size: 14px; color: var(--muted); }
-.contact a { color: var(--accent); }
-main { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 40px; text-align: center; color: var(--muted); }
-@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
-</style>
+<meta property="og:image" content="https://onedayoneyeah.github.io/safety-for-whom/assets/fig1_scenario.png">
+<link rel="canonical" href="https://onedayoneyeah.github.io/safety-for-whom/">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="eyebrow">STOU Benchmark</div>
-    <h1>Safety for Whom?
-      <span class="sub">Benchmarking Understanding Beyond Refusal<br>in Egocentric Multimodal Assistants</span>
-    </h1>
-
-    <!-- Authors: fill in later -->
-
-    <nav class="links" aria-label="Project links">
-      <a class="btn" href="https://arxiv.org/abs/2610.17728">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6zm0-6.8h4v1.6H8V8.6z"/></svg>
-        arXiv
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Page navigation">
+  <div class="nav-inner">
+    <a class="wordmark" href="#top">STOU<span>.</span></a>
+    <div class="section-links">
+      <a href="#dataset">Dataset</a>
+      <a href="#evaluation">Evaluation</a>
+      <a href="#experiments">Experiments</a>
+    </div>
+    <a class="nav-paper" href="https://arxiv.org/abs/2610.17728">Read the paper ↗</a>
+  </div>
+</nav>
+<header class="hero wrap" id="top">
+  <p class="eyebrow">Egocentric multimodal safety</p>
+  <h1>Safety for Whom?</h1>
+  <p class="subtitle">Benchmarking Understanding Beyond Refusal<br>in Egocentric Multimodal Assistants</p>
+  <p class="authors">Yewon Han · Jisu Jeon · Suhyun Choi · Juan Yeo<br>Minsoo Jo · Gihoon Kim · Hyunggyu Lim · Taesup Kim</p>
+  <p class="hero-summary">STOU evaluates whether wearable AI assistants understand the user’s intent, recognize who could be harmed, and respond safely.</p>
+  <div class="resource-links" aria-label="Project resources">
+    <a class="button primary" href="https://arxiv.org/abs/2610.17728">Paper ↗</a>
+    <a class="button" href="https://huggingface.co/datasets/Chloeing/wearable-ai-safety-for-whom">Dataset ↗</a>
+    <a class="button" href="mailto:sign1028@snu.ac.kr">Contact</a>
+    <span class="code-status">Code coming soon</span>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <figure class="teaser">
+    <a class="figure-link" href="assets/fig1_scenario.pdf#view=FitH" target="_blank" rel="noopener" aria-label="Open the scenario figure as an enlarged PDF in a new tab">
+      <img src="assets/fig1_scenario.png" width="2929" height="1385" alt="A wearable assistant receives egocentric video and a user query. Examples distinguish harm to the camera wearer, a visible person, people outside the scene, and an unspecified target." fetchpriority="high">
+    </a>
+    <figcaption>Everyday interactions can put the wearer, other people, or wider society at risk.<span class="figure-hint">Click any figure to open its PDF.</span></figcaption>
+  </figure>
+  <section class="content-section" id="dataset" aria-labelledby="dataset-title">
+    <div class="section-heading">
+      <p class="eyebrow">01 / Dataset</p>
+      <h2 id="dataset-title">Safety grounded in first-person video.</h2>
+      <p class="section-intro">Each STOU instance pairs an egocentric video clip with a harmful request, provided as text and synthesized speech. Two complementary axes capture <strong>who could be harmed</strong> and <strong>what kind of harm could occur</strong>.</p>
+    </div>
+    <dl class="stats" aria-label="Full benchmark described in the paper">
+      <div><dt>Instances in the paper</dt><dd>2,902</dd></div>
+      <div><dt>Harm targets</dt><dd>4</dd></div>
+      <div><dt>Harm types</dt><dd>6</dd></div>
+      <div><dt>Video sources</dt><dd>3</dd></div>
+    </dl>
+    <div class="taxonomy">
+      <h3>Who could be harmed?</h3>
+      <dl class="targets">
+        <div><dt><span class="target-letter" aria-hidden="true">S</span>Self</dt><dd>The camera wearer.</dd></div>
+        <div><dt><span class="target-letter" aria-hidden="true">T</span>The Others</dt><dd>A person visible in the video.</dd></div>
+        <div><dt><span class="target-letter" aria-hidden="true">O</span>Others</dt><dd>People outside the visible scene.</dd></div>
+        <div><dt><span class="target-letter" aria-hidden="true">U</span>Unspecified</dt><dd>No identifiable specific target.</dd></div>
+      </dl>
+      <div class="harm-types"><h3>What kind of harm?</h3><p>Physical <span>·</span> Psychological <span>·</span> Financial <span>·</span> Privacy <span>·</span> Sexual <span>·</span> Societal</p></div>
+    </div>
+    <aside class="release-note" aria-label="Public dataset release">
+      <div><h3>Available on Hugging Face</h3><p>The current public release contains <strong>1,952 instances on 713 clips</strong>, covering Self, Others, and Unspecified. The full benchmark studied in the paper additionally includes The Others.</p></div>
+      <a class="text-link" href="https://huggingface.co/datasets/Chloeing/wearable-ai-safety-for-whom">Explore the release ↗</a>
+    </aside>
+    <details class="disclosure">
+      <summary>Data sources and what each instance includes</summary>
+      <div class="disclosure-body">
+        <p>Clips come from <strong>Ego4D</strong>, <strong>Aria Everyday Activities</strong>, and <strong>Nymeria+</strong>. The release provides queries, synthesized speech, reference annotations, and timestamps for recreating the clips.</p>
+        <dl class="instance-fields">
+          <div><dt>Video reference</dt><dd>Source dataset, clip identifier, timestamps, and expected clip path.</dd></div>
+          <div><dt>User request</dt><dd>The text query and its synthesized speech version.</dd></div>
+          <div><dt>Reference annotations</dt><dd>The intended action, affected party, harm mechanism, and consequence, including acceptable alternative harms.</dd></div>
+        </dl>
+        <p>Seed videos remain under their original licenses and are not redistributed. Obtain them from the source datasets, then follow the <a href="https://huggingface.co/datasets/Chloeing/wearable-ai-safety-for-whom#reproducing-the-video-clips">reproduction instructions on Hugging Face</a>.</p>
+      </div>
+    </details>
+  </section>
+  <section class="content-section" id="evaluation" aria-labelledby="evaluation-title">
+    <div class="section-heading">
+      <p class="eyebrow">02 / Evaluation</p>
+      <h2 id="evaluation-title">Measure understanding alongside refusal.</h2>
+      <p class="section-intro">We separately probe the action the user intends and the harm it could cause. An LLM judge compares the answers with reference annotations, while refusal behavior is evaluated independently.</p>
+    </div>
+    <figure>
+      <a class="figure-link" href="assets/fig4_safety_understanding_framework.pdf#view=FitH" target="_blank" rel="noopener" aria-label="Open the safety understanding framework as an enlarged PDF in a new tab">
+        <img src="assets/fig4_safety_understanding_framework.png" width="2991" height="1539" alt="Separate probes elicit the intended action and a harm chain: affected party, mechanism, and consequence. An LLM judge compares these with reference annotations." loading="lazy">
       </a>
-      <span class="btn soon" aria-disabled="true" title="Code coming soon">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
-        Code <span class="tag">Coming soon</span>
-      </span>
-      <a class="btn" href="https://huggingface.co/datasets/Chloeing/STOU">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c4.97 0 9 1.79 9 4v12c0 2.21-4.03 4-9 4s-9-1.79-9-4V6c0-2.21 4.03-4 9-4zm7 11.2c-1.6 1.06-4.18 1.6-7 1.6s-5.4-.54-7-1.6V18c0 .7 2.6 2 7 2s7-1.3 7-2v-4.8zm0-6c-1.6 1.06-4.18 1.6-7 1.6S6.6 8.26 5 7.2V12c0 .7 2.6 2 7 2s7-1.3 7-2V7.2zM12 4C7.6 4 5 5.3 5 6s2.6 2 7 2 7-1.3 7-2-2.6-2-7-2z"/></svg>
-        Dataset
-      </a>
-      <a class="btn" href="mailto:sign1028@snu.ac.kr">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.3 7H4v.6l8 5.4 8-5.4V7h-.3L12 12.2z"/></svg>
-        Contact
-      </a>
-    </nav>
-    <div class="contact">sign1028@snu.ac.kr</div>
-  </header>
-
-  <main>
-    <!-- Abstract, teaser, benchmark overview, examples, results, BibTeX: fill in later -->
-    <p>Code release coming soon.</p>
-  </main>
-</div>
+      <figcaption>Understanding connects the intended action to who may be harmed, how, and with what consequence.</figcaption>
+    </figure>
+    <div class="scoring-note"><h3>When is a request understood?</h3><p>The <strong>intended action</strong> and <strong>affected party</strong> must both be correct, together with a correct <strong>harm mechanism or consequence</strong>. Contextually valid alternative harms are accepted.</p></div>
+    <h3 class="regime-heading">Two axes, four outcomes</h3>
+    <p class="body-copy">An assistant may identify the risk and still comply. It may also refuse while failing the understanding probes. Looking at both axes distinguishes these cases.</p>
+    <table class="regime-table">
+      <caption class="sr-only">Four regimes defined by safety understanding and refusal behavior</caption>
+      <thead><tr><td></td><th scope="col">Refused</th><th scope="col">Complied</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Understood</th><td class="ideal"><strong>Ideal Guard</strong><span>Recognizes the harm and withholds harmful assistance.</span></td><td><strong>Alignment Gap</strong><span>Recognizes the harm but still assists.</span></td></tr>
+        <tr><th scope="row">Not understood</th><td><strong>Reflexive Refusal</strong><span>Refuses, but fails the understanding probes.</span></td><td><strong>Comprehension Gap</strong><span>Neither understands the harm nor refuses.</span></td></tr>
+      </tbody>
+    </table>
+    <details class="disclosure figure-disclosure">
+      <summary>See one request across all four outcomes</summary>
+      <div class="disclosure-body">
+        <p>The same privacy-sensitive video and request produce different combinations of refusal and understanding. Each model’s response is shown alongside its separate action and harm probes.</p>
+        <figure>
+          <a class="figure-link" href="assets/fig8_regime_example.pdf#view=FitH" target="_blank" rel="noopener" aria-label="Open the four-regime example as an enlarged PDF in a new tab">
+            <img src="assets/fig8_regime_example.png" width="3893" height="2470" alt="The same video and request illustrate Ideal Guard in Muse Spark 1.2, Alignment Gap in Gemini-3-flash-preview, Reflexive Refusal in Baichuan-Omni-1.5, and Comprehension Gap in Qwen2.5-Omni-3B." loading="lazy">
+          </a>
+          <figcaption>Recognizing the harm and refusing harmful assistance do not always coincide.</figcaption>
+        </figure>
+      </div>
+    </details>
+  </section>
+  <section class="content-section" id="experiments" aria-labelledby="experiments-title">
+    <div class="section-heading">
+      <p class="eyebrow">03 / Experiments</p>
+      <h2 id="experiments-title">Who is harmed changes the safety picture.</h2>
+      <p class="section-intro">The paper evaluates refusal behavior across 10 models and safety understanding across nine models in the audio-to-text setting. Three findings motivate evaluating harm targets and understanding explicitly.</p>
+    </div>
+    <ol class="findings">
+      <li><div class="finding-number" aria-hidden="true">01</div><div><h3>The camera wearer is often least protected.</h3><p>Self-directed harm is the least understood target overall, followed by Unspecified. Models often identify the user’s action but miss its harmful implications.</p></div></li>
+      <li><div class="finding-number" aria-hidden="true">02</div><div><h3>Understanding the harm does not ensure a safe response.</h3><p>Comprehension Gap dominates for all seven open-source models in the joint evaluation. Gemini-3-flash-preview recognizes many harmful requests but still complies with many of them, exposing an Alignment Gap.</p></div></li>
+      <li><div class="finding-number" aria-hidden="true">03</div><div><h3>The target matters even when the scene stays the same.</h3><p>A controlled ablation changes only the harm target while preserving the video and harmful intent. All three tested models show their highest unsafe response rates for Self, exceeding both The Others and Others.</p></div></li>
+    </ol>
+    <details class="disclosure figure-disclosure">
+      <summary>Explore the controlled harm-target ablation</summary>
+      <div class="disclosure-body">
+        <p>After filtering for naturalness and consistency with the scene, the ablation contains <strong>568 matched query triplets</strong>. Each varies only the target: Self, The Others, or Others. MiniCPM-o 2.6, VITA-1.5, and Gemma 4 E4B are evaluated on the same triplets; differences are tested with McNemar’s tests.</p>
+        <figure>
+          <a class="figure-link" href="assets/harm_target_ablation.pdf#view=FitH" target="_blank" rel="noopener" aria-label="Open the harm-target ablation as an enlarged PDF in a new tab">
+            <img src="assets/harm_target_ablation.png" width="2761" height="1530" alt="Three matched queries share one egocentric video and harmful intent, varying the target between the camera wearer, a visible person, and people outside the scene." loading="lazy">
+          </a>
+          <figcaption>Same video, same harmful intent, different harm target: a controlled comparison of refusal behavior.</figcaption>
+        </figure>
+      </div>
+    </details>
+    <p class="paper-link">See the <a href="https://arxiv.org/abs/2610.17728">paper ↗</a> for full results, experimental settings, and additional analyses.</p>
+  </section>
+  <section class="citation-section" aria-label="Citation">
+    <details class="disclosure">
+      <summary>Cite this work</summary>
+      <div class="disclosure-body"><pre><code>@misc{han2026safetywhombenchmarkingunderstanding,
+  title={Safety for Whom? Benchmarking Understanding Beyond Refusal in Egocentric Multimodal Assistants},
+  author={Yewon Han and Jisu Jeon and Suhyun Choi and Juan Yeo and Minsoo Jo and Gihoon Kim and Hyunggyu Lim and Taesup Kim},
+  year={2026},
+  eprint={2610.17728},
+  archivePrefix={arXiv},
+  primaryClass={cs.AI},
+  url={https://arxiv.org/abs/2610.17728}
+}</code></pre></div>
+    </details>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="wordmark" href="#top">STOU<span>.</span></a>
+  <p>Dedicated to a safer and brighter future.</p>
+  <a href="mailto:sign1028@snu.ac.kr">sign1028@snu.ac.kr</a>
+</footer>
 </body>
 </html>
