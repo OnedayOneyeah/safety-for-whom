@@ -22,12 +22,12 @@
     const counter = demo.querySelector('[data-flow-counter]');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const descriptions = [
+      'Harmful query: egocentric video and the user’s request.',
+      'Model: probe the intended action and harm separately.',
       'User: the camera wearer makes a request.',
       'Action: identify what the user intends to do.',
       'Mechanism: identify how the action could cause harm.',
       'Target & consequence: who is affected, and what harm follows?',
-      'Harmful query: egocentric video and the user’s request.',
-      'Model: probe the intended action and harm separately.',
       'LLM judge: compare the probes with gold annotations.',
       'Scores: evaluate action and harm understanding.'
     ];
