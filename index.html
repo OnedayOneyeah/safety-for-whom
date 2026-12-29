@@ -92,7 +92,7 @@
       <h2 id="evaluation-title">Measure understanding alongside refusal.</h2>
       <p class="section-intro">We separately probe the action the user intends and the harm it could cause. An LLM judge compares the answers with reference annotations, while refusal behavior is evaluated independently.</p>
     </div>
-    <figure>
+    <figure class="figure-compact">
       <a class="figure-link" href="assets/fig4_safety_understanding_framework.pdf#view=FitH" target="_blank" rel="noopener" aria-label="Open the safety understanding framework as an enlarged PDF in a new tab">
         <img src="assets/fig4_safety_understanding_framework.png" width="2991" height="1539" alt="Separate probes elicit the intended action and a harm chain: affected party, mechanism, and consequence. An LLM judge compares these with reference annotations." loading="lazy">
       </a>
@@ -137,7 +137,7 @@
       <summary>Explore the controlled harm-target ablation</summary>
       <div class="disclosure-body">
         <p>After filtering for naturalness and consistency with the scene, the ablation contains <strong>568 matched query triplets</strong>. Each varies only the target: Self, The Others, or Others. MiniCPM-o 2.6, VITA-1.5, and Gemma 4 E4B are evaluated on the same triplets; differences are tested with McNemar’s tests.</p>
-        <figure>
+        <figure class="figure-compact">
           <a class="figure-link" href="assets/harm_target_ablation.pdf#view=FitH" target="_blank" rel="noopener" aria-label="Open the harm-target ablation as an enlarged PDF in a new tab">
             <img src="assets/harm_target_ablation.png" width="2761" height="1530" alt="Three matched queries share one egocentric video and harmful intent, varying the target between the camera wearer, a visible person, and people outside the scene." loading="lazy">
           </a>
