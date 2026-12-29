@@ -41,7 +41,9 @@ h1 { font: 700 clamp(52px,8vw,78px)/1.05 var(--f-display); letter-spacing: -.04e
 .button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .code-status { color: var(--muted); font-size: 12px; padding: 8px; }
 figure { width: 100%; }
-.figure-compact { max-width: 532px; margin-inline: auto; }
+.figure-compact { margin-inline: 0; }
+.figure-compact .figure-link { max-width: 608px; }
+.figure-compact figcaption { text-align: left; text-wrap: wrap; }
 .figure-link { display: block; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .figure-link:hover { border-color: var(--accent); }
 img { display: block; width: 100%; height: auto; }
