@@ -31,6 +31,10 @@ h3 { font-size: 19px; font-weight: 600; }
 .section-links a:hover, .nav-paper:hover { color: var(--accent); }
 .hero { padding-block: 76px 44px; text-align: center; }
 .hero .eyebrow { margin-bottom: 20px; }
+.brand-lockup { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 24px; }
+.brand-name { font: 700 40px/1 var(--f-display); letter-spacing: -.03em; }
+.brand-icons { display: flex; align-items: center; gap: 4px; }
+.brand-icons img { width: 28px; height: 28px; object-fit: contain; }
 h1 { font: 700 clamp(52px,8vw,78px)/1.05 var(--f-display); letter-spacing: -.04em; }
 .subtitle { margin-top: 20px; color: var(--muted); font: 500 clamp(19px,2.5vw,27px)/1.4 var(--f-display); text-wrap: balance; }
 .authors { margin-top: 26px; color: var(--muted); font-size: 14px; line-height: 1.9; }
@@ -63,8 +67,9 @@ figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; line-height
 .taxonomy > h3, .harm-types h3 { font-size: 15px; }
 .targets { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; margin-top: 22px; }
 .targets dt { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 16px; }
-.target-letter { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 5px; background: var(--ink); color: var(--surface); font: 600 17px/1 var(--f-display); }
+.target-icon { width: 34px; height: 34px; object-fit: contain; flex: none; }
 .targets dd { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.target-takeaway { margin-top: 22px; color: var(--muted); font-size: 15px; }
 .harm-types { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 22px; padding-top: 26px; margin-top: 28px; border-top: 1px solid var(--line); }
 .harm-types p { color: var(--muted); font-size: 14px; }
 .harm-types p span { padding-inline: 5px; color: var(--accent); }
@@ -135,6 +140,10 @@ footer > a:last-child { color: var(--muted); }
   .section-links a { font-size: 12px; }
   .hero { padding-block: 44px 30px; }
   .hero .eyebrow { font-size: 10px; letter-spacing: .07em; }
+  .brand-lockup { gap: 10px; margin-bottom: 20px; }
+  .brand-name { font-size: 34px; }
+  .brand-icons { gap: 3px; }
+  .brand-icons img { width: 24px; height: 24px; }
   .subtitle { font-size: 19px; }
   .authors { font-size: 12px; }
   .hero-summary { font-size: 16px; }
@@ -153,6 +162,8 @@ footer > a:last-child { color: var(--muted); }
   .targets { gap: 22px 14px; }
   .targets dt { font-size: 15px; gap: 7px; }
   .targets dd { font-size: 13px; }
+  .target-icon { width: 30px; height: 30px; }
+  .target-takeaway { font-size: 14px; }
   .harm-types p { line-height: 1.9; }
   .release-note { padding: 20px; }
   .instance-fields > div { grid-template-columns: 1fr; gap: 4px; }

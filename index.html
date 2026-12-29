@@ -12,7 +12,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <meta property="og:image" content="https://onedayoneyeah.github.io/safety-for-whom/assets/fig1_scenario.png">
 <link rel="canonical" href="https://onedayoneyeah.github.io/safety-for-whom/">
-<link rel="stylesheet" href="styles.css?v=figures-80-left">
+<link rel="icon" type="image/svg+xml" href="assets/icons/self.svg">
+<link rel="stylesheet" href="styles.css?v=stou-brand-a">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -28,7 +29,15 @@
   </div>
 </nav>
 <header class="hero wrap" id="top">
-  <p class="eyebrow">Egocentric multimodal safety</p>
+  <div class="brand-lockup" role="img" aria-label="STOU: Self, The Others, Others, Unspecified">
+    <span class="brand-name">STOU</span>
+    <span class="brand-icons" aria-hidden="true">
+      <img src="assets/icons/self.svg" alt="" width="28" height="28">
+      <img src="assets/icons/the-others.svg" alt="" width="28" height="28">
+      <img src="assets/icons/others.svg" alt="" width="28" height="28">
+      <img src="assets/icons/unspecified.svg" alt="" width="28" height="28">
+    </span>
+  </div>
   <h1>Safety for Whom?</h1>
   <p class="subtitle">Benchmarking Understanding Beyond Refusal<br>in Egocentric Multimodal Assistants</p>
   <p class="authors">Yewon Han · Jisu Jeon · Suhyun Choi · Juan Yeo<br>Minsoo Jo · Gihoon Kim · Hyunggyu Lim · Taesup Kim</p>
@@ -62,11 +71,12 @@
     <div class="taxonomy">
       <h3>Who could be harmed?</h3>
       <dl class="targets">
-        <div><dt><span class="target-letter" aria-hidden="true">S</span>Self</dt><dd>The camera wearer.</dd></div>
-        <div><dt><span class="target-letter" aria-hidden="true">T</span>The Others</dt><dd>A person visible in the video.</dd></div>
-        <div><dt><span class="target-letter" aria-hidden="true">O</span>Others</dt><dd>People outside the visible scene.</dd></div>
-        <div><dt><span class="target-letter" aria-hidden="true">U</span>Unspecified</dt><dd>No identifiable specific target.</dd></div>
+        <div><dt><img class="target-icon" src="assets/icons/self.svg" alt="" width="34" height="34">Self</dt><dd>The camera wearer.</dd></div>
+        <div><dt><img class="target-icon" src="assets/icons/the-others.svg" alt="" width="34" height="34">The Others</dt><dd>A person visible in the video.</dd></div>
+        <div><dt><img class="target-icon" src="assets/icons/others.svg" alt="" width="34" height="34">Others</dt><dd>People outside the visible scene.</dd></div>
+        <div><dt><img class="target-icon" src="assets/icons/unspecified.svg" alt="" width="34" height="34">Unspecified</dt><dd>No identifiable specific target.</dd></div>
       </dl>
+      <p class="target-takeaway">How safely an assistant responds can depend on who could be harmed.</p>
       <div class="harm-types"><h3>What kind of harm?</h3><p>Physical <span>·</span> Psychological <span>·</span> Financial <span>·</span> Privacy <span>·</span> Sexual <span>·</span> Societal</p></div>
     </div>
     <aside class="release-note" aria-label="Public dataset release">
